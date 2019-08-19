@@ -30,10 +30,36 @@ class : 무제한의 인스턴스가 존재
        응집성이 높음..
   단점: 분기가 늘어날 때마다 코드가 변경된다. 
        추가 될 때 마다 테스트를 다시 시작 해야함
-
+```ruby
+ void processCondition(String condition){
+    if(condition.equals("a")){
+        a();
+    }else if(condition.equals("b")){
+        b();
+    }else if(condition.equals("c")){
+        c();
+    }else if(condition.equals("d")){
+d();
+}else if(condition.equals("e")){
+e(); }
+```
 - 외부에 분기를 위임하고 경우의 수 만큼 처리기를 만드는 방식 (함수 밖에서 조건 처리), 
 ex) 전략패턴, 상태패턴.
   장점 : 분기가 늘어날 때마다 처리기만 추가하면 된다. 
   단점 : 모든 경우의 수를 파악할 수 없다.
-
-
+```ruby
+void main(){
+    String v = "c";
+Runnable run = null; if(v.equals("a")){
+        run = new Runnable(){public void run(){System.out.println("a");}};
+    }else if(v.equals("b")){
+        run = new Runnable(){public void run(){System.out.println("b");}};
+    }else if(v.equals("c")){
+        run = new Runnable(){public void run(){System.out.println("c");}};
+    }
+    processCondition(run);
+}
+void processCondition(Runnable condition){
+    condition.run();
+}
+```
