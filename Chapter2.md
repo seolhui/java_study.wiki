@@ -23,7 +23,7 @@ enum : 제한된 수의 인스턴스가 존재
 class : 무제한의 인스턴스가 존재
 
 * Condition(조건) 
-1. 조건 분기는 결코제거할수없다...(if 
+1. 조건 분기는 결코 제거 할수없다...(if 
 2. 조건 분기에 대한 전략은 두 가지 뿐이다.
 - 내부에서 응집성있게 모아 두는 방식 (함수안에서 조건처리)
   장점: 모든 경우의 수를 한 곳 에서파악할수있다. 
@@ -59,7 +59,20 @@ Runnable run = null; if(v.equals("a")){
     }
     processCondition(run);
 }
-void processCondition(Runnable condition){
+void processCondition(Runnable condition){//유틸리티, 변화가 적은 코드
     condition.run();
 }
 ```
+
+Responsibility Driven(책임기반의 개발)
+value = responsibility
+- 시스템의 존재 가치는 사용자에게 제공되는 기능
+- 사용자가 사용할 기능 = 시스템의 책임 
+- 시스템 차원의 책임을 더 작은 단위의 책임(기능,함수)으로 분할 
+- 해당 책임을 추상화하여 역할을 정의함. 
+- 역할에 따라 협력이 정의됨.
+
+
+
+
+
